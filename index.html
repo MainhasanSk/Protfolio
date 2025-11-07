@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocate Rajesh Kumar - Premium Legal Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f3460;
+            --secondary: #d4af37;
+            --accent: #e94560;
+            --text: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f5f7fa 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animated Background Blobs */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: blob-animation 15s infinite ease-in-out;
+        }
+
+        .blob:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #d4af37, #ffed4e);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #0f3460, #1a472a);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+
+        .blob:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #e94560, #d4af37);
+            bottom: 200px;
+            right: 100px;
+            animation-delay: 10s;
+        }
+
+        @keyframes blob-animation {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 2rem 40px;
+            background: white;
+            border-radius: 0;
+            position: relative;
+            z-index: 10;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Picture */
+        .profile-pic-container {
+            position: relative;
+            margin-bottom: 2rem;
+            animation: zoomIn 1s ease 0.2s both;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .profile-pic-box {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            overflow: hidden;
+            position: relative;
+            animation: floatingProfile 4s ease-in-out infinite;
+        }
+
+        @keyframes floatingProfile {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .profile-pic-box::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(135deg, var(--secondary), #ffed4e);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-pic-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Profile Info */
+        .profile-info {
+            text-align: center;
+            max-width: 700px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .profile-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 15px;
+        }
+
+        .detail-item {
+            animation: slideInUp 0.8s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Social Media Section */
+        .social-media-section {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .social-link {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: popIn 0.6s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Facebook */
+        .social-link.facebook {
+            background: linear-gradient(135deg, #1877f2, #0a66c2);
+        }
+
+        .social-link.facebook::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0a66c2, #1877f2);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .social-link.facebook:hover::before {
+            opacity: 1;
+        }
+
+        /* Instagram */
+        .social-link.instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .social-link.instagram::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #bc1888, #f09433);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .social-link.instagram:hover::before {
+            opacity: 1;
+        }
+
+        /* Twitter/X */
+        .social-link.twitter {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+        }
+
+        .social-link.twitter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1a1a, #000000);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .social-link.twitter:hover::before {
+            opacity: 1;
+        }
+
+        /* LinkedIn */
+        .social-link.linkedin {
+            background: linear-gradient(135deg, #0077b5, #004182);
+        }
+
+        .social-link.linkedin::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #004182, #0077b5);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .social-link.linkedin:hover::before {
+            opacity: 1;
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-link i {
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .social-link:hover i {
+            transform: rotateY(360deg) scale(1.1);
+        }
+
+        /* Tooltip */
+        .social-link::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-link:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* Book Consultation Button */
+        .book-consultation-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--accent), #ff1a4d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+            animation: fadeInUp 1s ease 0.5s both;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .book-consultation-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(233, 69, 96, 0.5);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 0.4s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .form-group:nth-child(2) { animation-delay: 0.1s; }
+        .form-group:nth-child(3) { animation-delay: 0.2s; }
+        .form-group:nth-child(4) { animation-delay: 0.3s; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--secondary), #ffed4e);
+            color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Bio Section - INCREASED BOTTOM MARGIN */
+        .bio-section {
+            max-width: 700px;
+            margin: 0 auto 6rem;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .bio-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bio-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--secondary), var(--accent));
+            border-radius: 2px;
+            animation: slideRight 0.8s ease;
+        }
+
+        @keyframes slideRight {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+
+        .bio-text {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections Container */
+        .sections-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 2px;
+            animation: slideDown 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                width: 0;
+            }
+            to {
+                width: 60px;
+            }
+        }
+
+        .section-subtitle {
+            color: #999;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Certificates Section */
+        .certificates-section {
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 1s ease;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .certificate-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .certificate-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .certificate-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-issuer {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .certificate-year {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #ffed4e);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Awards Section */
+        .awards-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #0f3460 0%, #1a472a 100%);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .awards-section .section-title {
+            color: white;
+        }
+
+        .awards-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .award-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent);
+            border-radius: 50%;
+            animation: pulse-award 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-award {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .award-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--secondary);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .award-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            animation: spin-award 3s linear infinite;
+        }
+
+        @keyframes spin-award {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .award-card:hover .award-icon {
+            animation: none;
+            transform: scale(1.2);
+        }
+
+        .award-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .award-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .award-year {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--secondary), #ffed4e);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .contact-cta h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .contact-cta p {
+            font-size: 1.05rem;
+            color: rgba(15, 52, 96, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .contact-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .contact-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.3);
+        }
+
+        .contact-btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .contact-btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 2rem;
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .profile-pic-box {
+                width: 150px;
+                height: 150px;
+            }
+
+            .social-media-section {
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .certificates-grid,
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .contact-btn {
+                width: 100%;
+            }
+
+            .sections-container {
+                padding: 2rem 1rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                max-width: 90%;
+            }
+
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+
+            /* REDUCED SPACING FOR MOBILE */
+            .bio-section {
+                margin-bottom: 3rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 3000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h3 {
+            color: #4caf50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-pic-container">
+            <div class="profile-pic-box">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="Advocate Rajesh Kumar">
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <h1 class="profile-name">Rajesh Kumar</h1>
+            <p class="profile-title">Senior Advocate & Legal Consultant</p>
+
+            <div class="profile-details">
+                <div class="detail-item">
+                    <div class="detail-label">📊 Experience</div>
+                    <div class="detail-value">20+ Years</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">🎓 Education</div>
+                    <div class="detail-value">BA, LLB, LLM</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">⚖️ Bar Council</div>
+                    <div class="detail-value">Delhi, Supreme Court</div>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+           <!-- Replace this section in your HTML -->
+<div class="social-media-section">
+    <a href="https://www.facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" rel="noopener noreferrer" class="social-link facebook" data-tooltip="Facebook">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://www.instagram.com/YOUR_INSTAGRAM_PROFILE" target="_blank" rel="noopener noreferrer" class="social-link instagram" data-tooltip="Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://twitter.com/YOUR_TWITTER_HANDLE" target="_blank" rel="noopener noreferrer" class="social-link twitter" data-tooltip="X (Twitter)">
+    <i class="fab fa-twitter"></i>
+</a>
+
+    <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_PROFILE" target="_blank" rel="noopener noreferrer" class="social-link linkedin" data-tooltip="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+</div>
+
+
+            <!-- Book Consultation Button -->
+            <button class="book-consultation-btn" onclick="openBookingModal()">📅 Book a Consultation</button>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Consultation</h2>
+                <button class="close-btn" onclick="closeBookingModal()">&times;</button>
+            </div>
+
+            <form id="consultationForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Contact Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="caseDetails">Case Details *</label>
+                    <textarea id="caseDetails" name="message" required placeholder="Please describe your legal matter in detail..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Consultation Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bio Section -->
+    <div class="sections-container">
+        <div class="bio-section">
+            <h2 class="bio-title">Professional Biography</h2>
+            <p class="bio-text">
+                Advocate Rajesh Kumar is a highly respected legal professional with over 20 years of distinguished experience in corporate law, criminal defense, and complex civil litigation. With a strong academic background including LLB and LLM degrees, he has built a reputation for strategic thinking, meticulous case preparation, and exceptional client advocacy.
+                <br><br>
+                Throughout his career, Rajesh Kumar has successfully represented multinational corporations, businesses, and individuals in landmark cases across various practice areas. His expertise spans from high-stakes commercial disputes to intricate criminal matters, all handled with unwavering commitment to justice and excellence. Known for his ethical practice and client-centric approach, he continues to set new standards in legal excellence.
+            </p>
+        </div>
+
+        <!-- Certificates Section -->
+        <div class="certificates-section">
+            <div class="section-header">
+                <h2 class="section-title">Certifications & Qualifications</h2>
+                <p class="section-subtitle">Professional credentials and academic achievements</p>
+            </div>
+
+            <div class="certificates-grid">
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">📜</div>
+                    <div class="certificate-name">Bachelor of Arts (B.A.)</div>
+                    <div class="certificate-issuer">Delhi University</div>
+                    <span class="certificate-year">2001</span>
+                </div>
+
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">⚖️</div>
+                    <div class="certificate-name">Bachelor of Law (L.L.B.)</div>
+                    <div class="certificate-issuer">National Law School, Delhi</div>
+                    <span class="certificate-year">2004</span>
+                </div>
+
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">🎓</div>
+                    <div class="certificate-name">Master of Law (L.L.M.)</div>
+                    <div class="certificate-issuer">Supreme Court Enrolled Advocate</div>
+                    <span class="certificate-year">2006</span>
+                </div>
+
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">📋</div>
+                    <div class="certificate-name">Corporate Law Specialization</div>
+                    <div class="certificate-issuer">International Bar Association</div>
+                    <span class="certificate-year">2010</span>
+                </div>
+
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">🔍</div>
+                    <div class="certificate-name">Advanced Litigation Training</div>
+                    <div class="certificate-issuer">Central Government Law Institute</div>
+                    <span class="certificate-year">2012</span>
+                </div>
+
+                <div class="certificate-card animate-on-scroll">
+                    <div class="certificate-icon">🏆</div>
+                    <div class="certificate-name">Mediation & Arbitration</div>
+                    <div class="certificate-issuer">Asian Institute of Arbitrators</div>
+                    <span class="certificate-year">2015</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Awards Section -->
+        <div class="awards-section">
+            <div class="section-header">
+                <h2 class="section-title">Awards & Recognition</h2>
+                <p class="section-subtitle">Honors received for excellence in legal practice</p>
+            </div>
+
+            <div class="awards-grid">
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">🥇</div>
+                    <div class="award-name">Best Legal Professional</div>
+                    <div class="award-description">Recognition for outstanding contributions to corporate law and litigation excellence</div>
+                    <span class="award-year">2023</span>
+                </div>
+
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">⭐</div>
+                    <div class="award-name">Excellence in Advocacy</div>
+                    <div class="award-description">Awarded for exceptional legal expertise and successful case outcomes</div>
+                    <span class="award-year">2021</span>
+                </div>
+
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">🌟</div>
+                    <div class="award-name">Legal Icon Award</div>
+                    <div class="award-description">Recognized as one of the top legal professionals in Delhi NCR region</div>
+                    <span class="award-year">2019</span>
+                </div>
+
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">🎖️</div>
+                    <div class="award-name">Client Choice Award</div>
+                    <div class="award-description">Voted by clients for exceptional service and client satisfaction</div>
+                    <span class="award-year">2022</span>
+                </div>
+
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">💎</div>
+                    <div class="award-name">Pro Bono Service Award</div>
+                    <div class="award-description">Honored for dedicated service to underserved communities and pro bono cases</div>
+                    <span class="award-year">2020</span>
+                </div>
+
+                <div class="award-card animate-on-scroll">
+                    <div class="award-icon">🏅</div>
+                    <div class="award-name">Innovation in Legal Practice</div>
+                    <div class="award-description">Recognition for bringing innovative approaches to legal problem-solving</div>
+                    <span class="award-year">2024</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact CTA Section -->
+        <div class="contact-cta">
+            <h2>Ready to Discuss Your Legal Matter?</h2>
+            <p>Get expert legal advice from Advocate Rajesh Kumar. Schedule your consultation today.</p>
+            <div class="contact-buttons">
+                <a href="tel:+919999999999" class="contact-btn contact-btn-primary">Call Now: +91 9999999999</a>
+                <a href="mailto:advocate@rajeshkumar.com" class="contact-btn contact-btn-secondary">Send Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Advocate Rajesh Kumar. All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </footer>
+
+    <script>
+        // Modal Functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeBookingModal();
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            setTimeout(() => {
+                closeBookingModal();
+                alert('✅ Your consultation request has been sent successfully! We will contact you soon.');
+                document.getElementById('consultationForm').reset();
+            }, 500);
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            const blobs = document.querySelectorAll('.blob');
+            blobs.forEach((blob, index) => {
+                blob.style.transform = `translate(${scrollY * (0.1 + index * 0.05)}px, ${scrollY * (0.15 + index * 0.05)}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
